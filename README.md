@@ -28,3 +28,4 @@ Coordonnées configurées : Bondoufle, Essonne (approx. 48.616, 2.378). Pour aff
 - Si le radar est vide : vérifier la connexion Internet et recharger l'application.
 - Si l'installation n'apparaît pas : vérifier que le site est en HTTPS.
 - Si l'app ne se met pas à jour après modification : fermer l'app, recharger Chrome, ou supprimer les données du site pour réinitialiser le cache.
+- Mise à jour de la station météo Bondoufle
