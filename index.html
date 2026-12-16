@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="Station météo personnelle de Bondoufle avec radar de pluie animé.">
+  <title>Station météo • Bondoufle</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">M<span>°</span></div>
+        <div><div class="eyebrow">CENTRE MÉTÉOROLOGIQUE PERSONNEL</div><div class="brand-name">STATION <b>BONDOUFLE</b></div></div>
+      </div>
+      <div class="top-meta">
+        <div class="live"><i></i> DONNÉES EN DIRECT</div>
+        <div id="clock" class="clock">--:--:--</div>
+        <div id="date" class="date">Chargement…</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <article class="panel current-panel">
+          <div class="panel-head"><span>CONDITIONS ACTUELLES</span><span class="station-tag">● BOND·91</span></div>
+          <div class="current-main">
+            <div>
+              <div id="condition" class="condition">Chargement météo…</div>
+              <div class="temperature"><span id="temperature">--</span><sup>°C</sup></div>
+              <div class="feels">RESSENTI <b id="feels">--°</b></div>
+            </div>
+            <div class="weather-symbol" id="weatherSymbol">☁</div>
+          </div>
+          <div class="current-foot">
+            <div><span class="metric-label">HUMIDITÉ</span><b id="humidity">--%</b></div>
+            <div><span class="metric-label">PRESSION</span><b id="pressure">---- hPa</b></div>
+            <div><span class="metric-label">PLUIE</span><b id="rainNow">-- mm</b></div>
+          </div>
+          <div class="updated">Dernière actualisation : <span id="updated">—</span></div>
+        </article>
+
+        <article class="panel wind-panel">
+          <div class="panel-head"><span>VENT & ATMOSPHÈRE</span><span class="subtle">À 10 M</span></div>
+          <div class="wind-content">
+            <div class="wind-compass"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">O</span><div class="needle" id="needle"><i></i></div></div></div>
+            <div class="wind-values">
+              <div class="wind-speed"><strong id="wind">--</strong><span>km/h</span></div>
+              <div class="wind-direction" id="windDirection">Direction —</div>
+              <div class="gust">RAFALES <b id="gust">-- km/h</b></div>
+            </div>
+          </div>
+          <div class="wind-bottom">
+            <div><span class="metric-label">POINT DE ROSÉE</span><b id="dew">--°C</b></div>
+            <div><span class="metric-label">UV MAX. JOUR</span><b id="uv">--</b></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel radar-panel">
+        <div class="panel-head radar-heading">
+          <div><span>RADAR DES PRÉCIPITATIONS</span><small>FRANCE • SECTEUR BONDouFLE</small></div>
+          <div class="radar-status"><i></i><span id="radarStatus">Connexion au radar…</span></div>
+        </div>
+        <div class="map-wrap"><div id="map"></div><div class="map-crosshair">⌖</div><div class="map-label">BONDouFLE <b>●</b></div></div>
+        <div class="radar-controls">
+          <button id="playRadar" class="play-btn" aria-label="Lire l'animation">▶</button>
+          <input id="radarRange" type="range" min="0" max="0" value="0" aria-label="Chronologie du radar">
+          <div class="radar-time"><span id="radarFrameTime">--:--</span><small id="radarFrameType">RADAR</small></div>
+          <button id="refreshRadar" class="icon-btn" title="Actualiser le radar">↻</button>
+        </div>
+        <div class="radar-legend"><span><i class="legend-dry"></i> Sec</span><span><i class="legend-light"></i> Faible</span><span><i class="legend-mid"></i> Modérée</span><span><i class="legend-heavy"></i> Forte</span><span class="radar-credit">Radar : RainViewer</span></div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel hourly-panel">
+          <div class="panel-head"><span>ÉVOLUTION SUR 24 HEURES</span><span class="subtle">PRÉVISIONS HORAIRES</span></div>
+          <div id="hourly" class="hourly-list"><div class="loading">Chargement des prévisions…</div></div>
+        </article>
+        <article class="panel forecast-panel">
+          <div class="panel-head"><span>TENDANCE À 7 JOURS</span><span class="subtle">PRÉVISIONS</span></div>
+          <div id="daily" class="daily-list"><div class="loading">Chargement…</div></div>
+        </article>
+      </section>
+    </main>
+    <footer><span>STATION MÉTÉO DOMESTIQUE <b>• BONDOUFLE (91)</b></span><span>Sources : Open-Meteo & RainViewer</span><button id="installBtn" class="install-btn" hidden>＋ INSTALLER</button></footer>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./app.js"></script>
+</body>
+</html>
